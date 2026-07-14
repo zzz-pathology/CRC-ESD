@@ -1,0 +1,14 @@
+{
+  "architecture": "crc_esd.GatedABMILClassifier",
+  "patch_encoder": "UNI-2h",
+  "input_feature_dim": 1536,
+  "tile_size_px": 256,
+  "magnification": "20x",
+  "mil_encoder": "TRIDENT ABMILSlideEncoder",
+  "gated": true,
+  "attention_heads": 1,
+  "attention_head_dim": 512,
+  "classifier_hidden_dim": 256,
+  "selected_gradcam_fold": 3,
+  "seed": 42
+}

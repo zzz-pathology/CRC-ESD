@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crc-esd"
+version = "0.1.0"
+description = "Gated attention MIL for metastasis-risk prediction after colorectal ESD"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "CRC-ESD authors"}]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "h5py>=3.8",
+  "scikit-learn>=1.3",
+  "torch>=2.0",
+  "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+visualization = ["matplotlib>=3.7", "openslide-python>=1.3"]
+cellular = ["scanpy>=1.10", "anndata>=0.10", "scipy>=1.10", "seaborn>=0.13"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+crc-esd-train = "crc_esd.train:main"
+crc-esd-predict = "crc_esd.predict:main"
+crc-esd-gradcam = "crc_esd.gradcam:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
